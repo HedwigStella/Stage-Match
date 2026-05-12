@@ -52,6 +52,18 @@
                 viewable
             />
 
+            <!-- Role -->
+            <div class="flex flex-col gap-2">
+                <label class="text-sm font-medium">Role</label>
+
+                <select name="role" required class="border rounded px-3 py-2">
+                    <option value="">Select role</option>
+                    <option value="student">Student</option>
+                    <option value="bedrijf">Bedrijf</option>
+                </select>
+            </div>
+
+
             <div class="flex items-center justify-end">
                 <flux:button type="submit" variant="primary" class="w-full" data-test="register-user-button">
                     {{ __('Create account') }}
