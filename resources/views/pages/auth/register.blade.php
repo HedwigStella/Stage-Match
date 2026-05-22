@@ -53,11 +53,11 @@
             />
 
             <!-- Role -->
-            <div class="flex flex-col gap-2">
-                <label class="text-sm font-medium">Role</label>
+            <div>
+                <label for="role">Role</label>
 
-                <select name="role" required class="border rounded px-3 py-2">
-                    <option value="">Select role</option>
+                <select name="role" id="role" required>
+                    <option value="">Kies een rol</option>
                     <option value="student">Student</option>
                     <option value="bedrijf">Bedrijf</option>
                 </select>

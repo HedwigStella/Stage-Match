@@ -5,9 +5,19 @@ use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
 
-Route::middleware(['auth', 'verified'])->group(function () {
-    Route::view('dashboard', 'dashboard')->name('dashboard');
-});
+use Illuminate\Support\Facades\Auth;
+
+Route::get('/dashboard', function () {
+
+    $user = Auth::user();
+
+    if ($user->role->name === 'bedrijf') {
+        return view('dashboard-bedrijf');
+    }
+
+    return view('dashboard-student');
+
+})->middleware(['auth'])->name('dashboard');
 
 Route::get("/users/all", [UserController::class, "index"]);
 
